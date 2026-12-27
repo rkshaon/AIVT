@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Storyboard from '../components/Storyboard.astro';
+import NextStep from '../components/NextStep.astro';
+import { site } from '../config/site';
+---
+
+<Base title={site.tagline} description={`${site.name} is a local-first desktop app for creating short films with generative AI video models: cast, story, generate, edit and export.`}>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">AI-powered filmmaking on your desktop</p>
+      <h1>{site.tagline}</h1>
+      <p class="lead">
+        {site.name} is a local-first desktop application for creating short films with generative AI video models.
+        It organizes the work the way a film is made: cast, story, generate, edit, export.
+      </p>
+      <div class="actions">
+        <a class="button" href="/how-it-works/">See how it works</a>
+        <a class="button secondary" href="/features/">Explore features</a>
+      </div>
+      <div class="storyboard"><Storyboard /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>More than a prompt box</h2>
+      <p class="lead">A short film is many decisions, not one. {site.name} is not a one-click text-to-video generator; it gives those decisions a place.</p>
+      <ul class="grid">
+        <li class="card">
+          <h3>Characters come first</h3>
+          <p>Keep descriptions, appearance details, reference images and views together, so each scene starts from the same source.</p>
+          <p><a href="/character-consistency/">About character consistency</a></p>
+        </li>
+        <li class="card">
+          <h3>Organized takes</h3>
+          <p>Projects, scenes, characters and generated takes stay sorted, so you can compare alternatives and choose.</p>
+          <p><a href="/features/">See the features</a></p>
+        </li>
+        <li class="card">
+          <h3>Your machine, your keys</h3>
+          <p>Project files stay on your computer, and you connect your own provider account.</p>
+          <p><a href="/local-first-byok/">How local-first and BYOK work</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Who it is for</h2>
+      <ul class="grid">
+        <li class="card"><h3>Solo filmmakers</h3><p>Take an idea from script to finished short without juggling loose files.</p></li>
+        <li class="card"><h3>Content creators</h3><p>Build short-form pieces with recurring characters and an edit you control.</p></li>
+        <li class="card"><h3>Small studios and agencies</h3><p>Give each short project a repeatable structure, with assets stored locally.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <NextStep title="Start with the workflow" href="/docs/" label="Read the getting-started guides">
+    <p class="lead">Short guides explain how to think about each step before you begin.</p>
+  </NextStep>
+</Base>
+
+<style>
+  .storyboard { margin-top: 3rem; }
+</style>

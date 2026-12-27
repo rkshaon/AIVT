@@ -21,7 +21,7 @@ Resolve only the decisions needed for the current milestone. Record the decision
 
 ## Resolved decisions
 
-Move a row here from the table above once the owner confirms it.
+Confirmed decisions, plus defaults adopted to get version 1 built. The Rationale column says which is which.
 
 | Area | Decision | Date | Rationale |
 |---|---|---|---|

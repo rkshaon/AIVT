@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NextStep from '../components/NextStep.astro';
+import { workflow } from '../config/workflow';
+import { site } from '../config/site';
+---
+
+<Base title="Features" description={`What ${site.name} does at each step: character management, story development, video takes, timeline editing and export.`}>
+  <PageHeader title="Features, step by step" eyebrow="Features">
+    <p>Everything here belongs to one of five steps, from the first character sketch to the exported film.</p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid">
+        {workflow.map((step) => (
+          <li class="card">
+            <h2>{step.name}</h2>
+            <p>{step.summary}</p>
+            <ul>{step.details.map((detail) => <li>{detail}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>What {site.name} is not</h2>
+      <p>Knowing the limits helps you decide whether it fits your work.</p>
+      <ul>
+        <li>Not a one-click text-to-video generator.</li>
+        <li>Not a real-time collaborative editing platform.</li>
+        <li>Not a long-form professional editing suite. It is built around short-form work.</li>
+      </ul>
+    </div>
+  </section>
+
+  <NextStep title="See the steps in order" href="/how-it-works/" label="How it works" />
+</Base>

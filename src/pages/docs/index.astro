@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getDocs } from '../../config/docs';
+import { site } from '../../config/site';
+
+const docs = await getDocs();
+---
+
+<Base title="Docs" description={`Getting-started guides for planning short films with ${site.name}.`}>
+  <PageHeader title="Getting started" eyebrow="Docs">
+    <p>Guides to the ideas behind each step. Screen-by-screen instructions will follow a public release.</p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="grid">
+        {docs.map((doc) => (
+          <li class="card">
+            <h2><a href={`/docs/${doc.id}/`}>{doc.data.title}</a></h2>
+            <p>{doc.data.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NextStep from '../components/NextStep.astro';
+import { site } from '../config/site';
+---
+
+<Base title="Download" description={`Availability of the ${site.name} desktop application. No public build is linked yet.`}>
+  <PageHeader title="Download" eyebrow="Availability">
+    <p><strong>No public build of {site.name} is available from this website yet.</strong></p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>When a release is ready</h2>
+      <p>This page will list the official installers with their version, supported operating systems, requirements and known limitations.</p>
+    </div>
+  </section>
+
+  <NextStep title="Get ready in the meantime" href="/docs/" label="Read the guides" />
+</Base>

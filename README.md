@@ -40,6 +40,7 @@ See [Technical direction](docs/TECHNICAL_DIRECTION.md). Check [Open Decisions](d
 10. [Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md)
 11. [Open decisions](docs/OPEN_DECISIONS.md)
 12. [Roadmap](docs/ROADMAP.md)
+13. [Claims to verify before launch](docs/CLAIMS_TO_VERIFY.md)
 
 ## Contribution workflow
 
