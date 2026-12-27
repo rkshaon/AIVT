@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import NextStep from '../components/NextStep.astro';
+import StepFrame from '../components/StepFrame.astro';
 import { workflow } from '../config/workflow';
 import { site } from '../config/site';
 ---
 
 <Base title="How it works" description={`Follow a short film through ${site.name}: Cast, Story, Generate, Edit and Export.`}>
   <PageHeader title="From idea to short film" eyebrow="Cast → Story → Generate → Edit → Export">
-    <p>Each step builds on the one before it. You can go back and change earlier choices as the film takes shape.</p>
+    <p>Each step builds on the one before it, so the film takes shape in a deliberate order.</p>
   </PageHeader>
 
   <nav class="wrap" aria-label="Workflow steps">
@@ -24,6 +25,8 @@ import { site } from '../config/site';
           <p class="eyebrow">Step {i + 1} of {workflow.length}</p>
           <h2>{step.name}</h2>
           <p class="lead">{step.summary}</p>
+          <p>{step.story}</p>
+          <div class="art"><StepFrame step={step.id} /></div>
         </div>
         <div class="card">
           <h3>What you work with</h3>
@@ -41,4 +44,5 @@ import { site } from '../config/site';
   .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 2rem; }
   .jump a { display: inline-block; padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); text-decoration: none; }
   .step { display: grid; gap: 1.5rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+  .art { max-width: 16rem; margin-top: 1.5rem; }
 </style>

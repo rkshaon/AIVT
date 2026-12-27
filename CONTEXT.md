@@ -11,7 +11,7 @@ AIVT is a local-first desktop application for creating short films with generati
 The product is intended to help creators organize the filmmaking process rather than act as a one-click text-to-video generator.
 
 ## Website direction
-The website is expected to explain the product, communicate its differentiators, help visitors understand the workflow, and provide relevant product resources. A marketing website with a documentation/help area has been discussed as an initial direction; the final sitemap and content scope remain open.
+The website explains the product, its differentiators and workflow, and provides getting-started guides. The version 1 sitemap is in `docs/INFORMATION_ARCHITECTURE.md`; open items are in `docs/OPEN_DECISIONS.md`.
 
 ## Frontend direction
 - Static [Astro](https://astro.build/) site; no backend.

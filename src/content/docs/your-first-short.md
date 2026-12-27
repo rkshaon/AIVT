@@ -18,4 +18,4 @@ Choose an idea that fits in a few scenes, with one or two characters. A short yo
 
 ## Expect to loop back
 
-A take may show that a character description is too vague or a scene is doing too much. Change the earlier step and generate again.
+A take may show that a character description is too vague or a scene is doing too much. Revise your plan and try another take.

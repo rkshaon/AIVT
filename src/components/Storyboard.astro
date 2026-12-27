@@ -1,5 +1,6 @@
 ---
 // Abstract illustration of the workflow; deliberately not a picture of the app's interface.
+import StepFrame from './StepFrame.astro';
 import { workflow } from '../config/workflow';
 ---
 
@@ -7,15 +8,7 @@ import { workflow } from '../config/workflow';
   {workflow.map((step, i) => (
     <li>
       <a href={`/how-it-works/#${step.id}`}>
-        <span class="frame" aria-hidden="true">
-          <svg viewBox="0 0 160 90" focusable="false">
-            {i === 0 && <g><circle cx="58" cy="36" r="13" /><path d="M36 74a22 22 0 0 1 44 0z" /><circle cx="108" cy="42" r="10" opacity=".55" /><path d="M91 74a17 17 0 0 1 34 0z" opacity=".55" /></g>}
-            {i === 1 && <g><rect x="34" y="20" width="92" height="7" rx="3" /><rect x="34" y="36" width="74" height="7" rx="3" opacity=".55" /><rect x="34" y="52" width="84" height="7" rx="3" opacity=".55" /><rect x="34" y="68" width="50" height="7" rx="3" opacity=".55" /></g>}
-            {i === 2 && <g><rect x="20" y="26" width="34" height="38" rx="4" opacity=".55" /><rect x="63" y="20" width="34" height="50" rx="4" /><rect x="106" y="26" width="34" height="38" rx="4" opacity=".55" /></g>}
-            {i === 3 && <g><rect x="18" y="26" width="52" height="16" rx="3" /><rect x="74" y="26" width="68" height="16" rx="3" opacity=".55" /><rect x="18" y="50" width="96" height="10" rx="3" opacity=".55" /><rect x="90" y="16" width="3" height="56" /></g>}
-            {i === 4 && <g><path d="M64 24l40 21-40 21z" /></g>}
-          </svg>
-        </span>
+        <span class="frame"><StepFrame step={step.id} /></span>
         <span class="label"><span class="num">{i + 1}</span> {step.name}</span>
       </a>
     </li>
@@ -27,8 +20,7 @@ import { workflow } from '../config/workflow';
   a { display: block; color: #fff; text-decoration: none; }
   a:hover .frame { border-color: #f0b08f; }
   a:focus-visible { outline-color: #f0b08f; }
-  .frame { display: block; border: 2px solid #4a453e; border-radius: 6px; background: #2a2722; }
-  svg { display: block; width: 100%; fill: #e08a5f; }
+  .frame { display: block; border: 2px solid #4a453e; border-radius: 6px; }
   .label { display: block; margin-top: 0.5rem; font-weight: 600; }
   .num { color: var(--night-muted); font-weight: 400; margin-right: 0.2rem; }
 
