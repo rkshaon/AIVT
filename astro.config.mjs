@@ -9,5 +9,6 @@ const site = process.env.SITE_URL || undefined;
 export default defineConfig({
   site,
   trailingSlash: 'always',
-  integrations: site ? [sitemap()] : [],
+  // Campaign pages are noindex, so they stay out of the sitemap.
+  integrations: site ? [sitemap({ filter: (page) => !page.includes('/launch/') })] : [],
 });

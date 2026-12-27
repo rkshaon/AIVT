@@ -24,6 +24,8 @@ Version 1 sitemap, adopted so the site could be built in one pass. The owner may
 | About | `/about/` | What the project is |
 | Not found | `/404.html` | Recovery links |
 
+Campaign landing pages (`/launch/waitlist/`, `/launch/contact/`, `/launch/how-it-works/`) share one template and copy, with one call to action each. They are deliberately unlinked, without main navigation, and `noindex`.
+
 Not in version 1, because there is no real content or channel yet: Updates / Changelog, Contact / Support, Privacy, Terms.
 
 ## Navigation principles
