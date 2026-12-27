@@ -11,11 +11,11 @@ This is the source of truth for unresolved website decisions. Do not silently ch
 | Documentation | Should docs live in this Astro site, a separate docs site, or another platform? | Open |
 | Content editing | Is Markdown/Git-based publishing sufficient, or is a CMS required? | Open |
 | Brand | What logo, colors, fonts, and visual references should guide the site? | Open |
-| Language | English only, or multilingual from the start? | Open |
+| Site language | English only, or multilingual from the start? | Open |
 | Domain | What is the official website domain? | Open |
 | Hosting | Which hosting/deployment platform should be used? | Open |
 | Toolchain | Which Node.js and package-manager versions should be standardized? | Open |
-| Language | Is TypeScript required across all website source? | Recommended; confirm |
+| TypeScript | Is TypeScript required across all website source? | Recommended; confirm |
 | Styling | Which styling approach should be used? | Open |
 | Backend | Does the website need an API/backend, and if so, which exact service and contract? | Open |
 | Contact | What official support/contact channels should be published? | Open |
@@ -26,3 +26,10 @@ This is the source of truth for unresolved website decisions. Do not silently ch
 
 ## Decision rule
 Resolve only the decisions needed for the current milestone. Record the decision, date, and rationale here when the owner confirms it. Do not block unrelated documentation work on decisions that can safely remain open.
+
+## Resolved decisions
+
+Move a row here from the table above once the owner confirms it.
+
+| Area | Decision | Date | Rationale |
+|---|---|---|---|
