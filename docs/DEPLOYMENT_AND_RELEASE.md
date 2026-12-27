@@ -28,6 +28,6 @@ If the website links to desktop installers or release notes:
 - Do not expose private provider credentials in browser-delivered code.
 
 ## Launch checklist
-Complete [Claims to verify](CLAIMS_TO_VERIFY.md) first.
+Complete [Claims to verify](CLAIMS_TO_VERIFY.md) first. Publish a privacy notice before promoting the waitlist or contact pages.
 
 The final checklist depends on the selected hosting and domain. At minimum, verify production build, responsive layouts, accessibility, links, metadata, redirects, sitemap, robots rules, download links, and support links.

@@ -19,7 +19,7 @@ For each indexable page:
 - Provide meaningful image alt text; decorative images should not add redundant text.
 - Include Open Graph metadata where appropriate.
 - Generate and validate sitemap and robots directives for the production domain.
-- Avoid duplicate pages and thin keyword-targeted content.
+- Avoid duplicate pages and thin keyword-targeted content. Exception: the `noindex` campaign pages under `/launch/` share copy on purpose.
 - Do not add structured data unless the page content genuinely supports it.
 
 ## Technical SEO checks

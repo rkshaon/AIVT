@@ -27,6 +27,9 @@ Set `SITE_URL` (for example in the hosting platform's build settings) once the d
 
 The product name lives in `src/config/site.ts`.
 
+## Landing pages
+Campaign pages live at `/launch/waitlist/`, `/launch/contact/` and `/launch/how-it-works/`. Set `waitlistUrl` and `contactEmail` in `src/config/landing.ts`; a page with an empty value appears in `pnpm dev` but is left out of production builds. The pages are not linked from the site and are hidden from search engines. Social preview images need `SITE_URL`.
+
 ## Technology
 See [Technical direction](docs/TECHNICAL_DIRECTION.md). Check [Open Decisions](docs/OPEN_DECISIONS.md) before integrating any external service.
 

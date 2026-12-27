@@ -20,12 +20,16 @@ for (const page of pages) {
   const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
   if (h1 !== 1) errors.push(`${name}: expected one h1, found ${h1}`);
 
+  // Campaign variants share copy on purpose and are not indexed.
+  const noindex = html.includes('<meta name="robots" content="noindex"');
+
   for (const [label, pattern] of [
     ['title', /<title>([^<]+)<\/title>/],
     ['description', /<meta name="description" content="([^"]+)"/],
   ]) {
     const value = html.match(pattern)?.[1];
     if (!value) errors.push(`${name}: missing ${label}`);
+    else if (noindex) continue;
     else if (seen.has(`${label}:${value}`)) errors.push(`${name}: same ${label} as ${seen.get(`${label}:${value}`)}`);
     else seen.set(`${label}:${value}`, name);
   }

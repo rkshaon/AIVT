@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+  href: string;
+  setting: string;
+}
+const { label, href, setting } = Astro.props;
+const email = href.startsWith('mailto:') ? href.slice('mailto:'.length) : '';
+---
+
+<div class="cta">
+  {href ? (
+    <>
+      <a class="button" href={href}>{label}</a>
+      {email && <p>Or write to <strong>{email}</strong></p>}
+    </>
+  ) : (
+    <p class="missing">“{label}” is not configured. Set <code>{setting}</code> in <code>src/config/landing.ts</code>. This page is left out of production builds until then.</p>
+  )}
+</div>
+
+<style>
+  .cta { margin-top: 1.75rem; }
+  .cta p { margin: 0.75rem 0 0; }
+  .missing { display: inline-block; max-width: 32rem; padding: 0.75rem 1rem; border: 2px dashed currentColor; border-radius: var(--radius); text-align: left; }
+</style>

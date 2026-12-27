@@ -8,9 +8,14 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  /** Campaign page: no navigation, minimal footer. */
+  landing?: boolean;
+  /** Path to a 1200×630 image in public/. Used only when SITE_URL is set. */
+  socialImage?: string;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, landing = false, socialImage } = Astro.props;
+const image = socialImage && Astro.site ? new URL(socialImage, Astro.site).href : undefined;
 const fullTitle = `${title} | ${site.name}`;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -29,14 +34,21 @@ const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.sit
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    {landing ? <header class="mark">{site.name}</header> : <Header />}
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {landing ? <footer class="mark">© {site.name}</footer> : <Footer />}
   </body>
 </html>
+
+<style>
+  .mark { margin: 0; padding: 1rem; text-align: center; font: 700 1.3rem/1.4 var(--serif); }
+  footer.mark { background: var(--night); color: var(--night-muted); font-size: 1rem; }
+</style>

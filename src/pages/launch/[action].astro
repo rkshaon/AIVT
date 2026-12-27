@@ -1,0 +1,109 @@
+---
+// Campaign pages: identical copy, one call to action each.
+import Base from '../../layouts/Base.astro';
+import LandingCta from '../../components/LandingCta.astro';
+import StepFrame from '../../components/StepFrame.astro';
+import { landingActions } from '../../config/landing';
+import { workflow } from '../../config/workflow';
+import { site } from '../../config/site';
+
+export function getStaticPaths() {
+  return landingActions
+    .filter((action) => action.href || import.meta.env.DEV)
+    .map((action) => ({ params: { action: action.id }, props: { action } }));
+}
+
+const { action } = Astro.props;
+
+const faqs = [
+  { q: 'Can I download it now?', a: 'Not yet. No public build is available from this website.' },
+  { q: 'Is it a one-click video generator?', a: 'No. You build a film through casting, story, generation, editing and export, and you make the choices along the way.' },
+  { q: 'Will my characters look the same in every shot?', a: 'That is not guaranteed. Keeping descriptions and references together helps you work toward consistency, but generative video models can still drift between takes.' },
+  { q: 'Do I need my own AI provider account?', a: 'Yes. You bring your own key, and the provider’s pricing, limits and terms apply.' },
+  { q: 'Where are my project files?', a: 'Projects, characters, takes and final videos stay on your computer. The material needed to generate video, such as your prompt, is sent to your provider.' },
+];
+---
+
+<Base title={action.title} description={action.description} landing noindex socialImage="/og-landing.png">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">For independent filmmakers and creators</p>
+      <h1>Turn your idea into a short film, not a folder of random clips</h1>
+      <p class="sub">{site.name} is a local-first desktop app that takes you from characters to a finished cut with generative AI video.</p>
+      <LandingCta {...action} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>One clip is easy. A film is not.</h2>
+      <ul class="grid">
+        <li class="card"><h3>Characters drift</h3><p>Keep each character’s description, references and views in one place to check takes against.</p></li>
+        <li class="card"><h3>Good takes get lost</h3><p>Takes are organized by project and scene, so you can compare them and pick.</p></li>
+        <li class="card"><h3>Editing happens elsewhere</h3><p>Arrange your selected takes on a timeline with transitions, text and music.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Five steps to a finished short</h2>
+      <ol class="steps">
+        {workflow.map((step) => (
+          <li>
+            <StepFrame step={step.id} />
+            <h3>{step.name}</h3>
+            <p>{step.summary}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Your work stays yours to manage</h2>
+      <ul class="grid">
+        <li class="card"><h3>Local-first</h3><p>Your project files are stored on your computer.</p></li>
+        <li class="card"><h3>Bring your own key</h3><p>Connect your own provider account. Requests are made from your machine.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq">
+      <h2>Questions</h2>
+      {faqs.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="hero closing">
+    <div class="wrap">
+      <h2>Make the film you have in mind</h2>
+      <LandingCta {...action} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--night); color: #fff; text-align: center; padding-block: var(--space); }
+  .hero h1, .hero h2 { max-width: 20ch; margin-inline: auto; }
+  .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f0b08f; }
+  .sub { font-size: 1.2rem; color: var(--night-muted); max-width: 36rem; margin-inline: auto; }
+  .closing { border-bottom: 1px solid #4a453e; }
+  /* Lighter accent for contrast on the dark band. */
+  .hero :global(.button) { background: #f0b08f; border-color: #f0b08f; color: var(--night); font-size: 1.1rem; }
+  .hero :global(.button:hover) { background: #fff; border-color: #fff; }
+  .hero :global(:focus-visible) { outline-color: #fff; }
+  .steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .steps h3 { margin: 0.75rem 0 0.25rem; }
+  .faq > * { max-width: 44rem; }
+  details { border-bottom: 1px solid var(--line); padding-block: 0.75rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 0.75rem 0 0; }
+</style>
