@@ -1,15 +1,14 @@
 # Deployment and Website Release
 
 ## Status
-No hosting provider, domain configuration, CI/CD workflow, or deployment target has been confirmed.
+The build is `npm run build`, producing static files in `dist/`, served from the root of a domain. No hosting provider, domain, CI/CD workflow or deployment target has been confirmed.
 
 ## Requirements to settle
 - Production domain and DNS ownership.
-- Hosting platform and supported Astro deployment mode.
-- Build command and output mode.
+- Hosting platform.
 - Preview deployment strategy for pull requests.
 - Production deployment approval and rollback process.
-- Environment variables, if any.
+- Setting `SITE_URL` in the build environment (the only variable).
 - Analytics and privacy requirements, if any.
 - Sitemap, robots, canonical URL, and redirect configuration.
 - Error monitoring and uptime expectations.

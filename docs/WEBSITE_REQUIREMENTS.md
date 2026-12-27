@@ -1,9 +1,7 @@
 # Website Requirements
 
 ## Purpose
-Create the official public website for AIVT. The initial website should help visitors understand what AIVT is, how its workflow works, who it is for, and where to obtain trustworthy product information.
-
-A marketing website plus a documentation/help area is the proposed initial direction. The exact scope remains subject to owner approval.
+The official public website for AIVT, a static frontend-only site. It helps visitors understand what AIVT is, how its workflow works, who it is for, and where to obtain trustworthy product information.
 
 ## Primary visitor needs
 - Understand AIVT without needing prior knowledge of the desktop application.
@@ -22,19 +20,7 @@ A marketing website plus a documentation/help area is the proposed initial direc
 - Provide clear paths for support and feedback once the owner confirms the channels.
 
 ## Initial content candidates
-These are proposals, not approved final pages:
-- Home
-- Features
-- How it works
-- Character consistency
-- Local-first and BYOK
-- Downloads
-- Documentation / Getting started
-- Updates / Changelog
-- About
-- Contact / Support
-
-See `INFORMATION_ARCHITECTURE.md` and `OPEN_DECISIONS.md`.
+The version 1 pages are listed in `INFORMATION_ARCHITECTURE.md`.
 
 ## Out of scope until separately approved
 - User accounts or member dashboards.

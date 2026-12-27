@@ -1,7 +1,7 @@
 # Design Direction
 
 ## Status
-No final brand system has been supplied yet. This document records design principles, not final visual specifications.
+No final brand system has been supplied. Version 1 uses **provisional** tokens in `src/styles/global.css` (warm paper, dark ink, a burnt-orange accent, system fonts), a light theme only, a text wordmark and a placeholder favicon. Illustrations are abstract and are not screenshots of the product. All of this awaits owner approval.
 
 ## Experience goals
 - Make AIVT understandable quickly.

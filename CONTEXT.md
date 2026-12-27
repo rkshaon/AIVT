@@ -14,10 +14,9 @@ The product is intended to help creators organize the filmmaking process rather 
 The website is expected to explain the product, communicate its differentiators, help visitors understand the workflow, and provide relevant product resources. A marketing website with a documentation/help area has been discussed as an initial direction; the final sitemap and content scope remain open.
 
 ## Frontend direction
-- Astro is the selected website framework direction.
-- Vue may be used for interactive islands/components where client-side behavior is actually needed.
-- TypeScript is a sensible implementation choice, but confirm the project-wide language/tooling setup before scaffolding.
-- No application code or dependencies have been initialized in this repository yet.
+- Static [Astro](https://astro.build/) site; no backend.
+- TypeScript (strict), plain CSS with custom properties, Markdown content collections for docs.
+- Vue is approved for interactive islands but not installed, because no current page needs it.
 
 ## Product facts and confidence
 Use `docs/PROJECT_OVERVIEW.md` as the documented product baseline. It contains facts shared during planning, not a substitute for checking the current desktop application source. In particular, real provider integrations and some platform capabilities require validation before being represented as production-ready public claims.

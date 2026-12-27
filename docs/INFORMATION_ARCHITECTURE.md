@@ -1,38 +1,37 @@
 # Website Information Architecture
 
 ## Status
-Draft proposal. This structure is not a final sitemap.
+Version 1 sitemap, adopted so the site could be built in one pass. The owner may change it.
 
 ## Proposed primary navigation
-- Product
 - Features
 - How it works
-- Resources
+- Characters
+- Local-first & BYOK
+- Docs
 - Download
 
-"Resources" is proposed as a navigation group, not a page of its own. It would link to Documentation and Updates / Changelog, each only once it has real content.
-
 ## Proposed pages
-
-| Page | Purpose | Notes |
+| Page | Route | Purpose |
 |---|---|---|
-| Home | Explain AIVT and direct visitors to the main product journey | Lead with a clear, verified value proposition |
-| Product / Overview | Explain what AIVT is and who it serves | Avoid describing it as one-click generation |
-| Features | Explain capabilities by workflow and differentiator | Publish only verified capabilities |
-| How it works | Walk through Cast → Story → Generate → Edit → Export | Use the actual product workflow |
-| Character consistency | Explain the character workflow and its current limits | Avoid implying perfect consistency |
-| Local-first & BYOK | Explain local storage and provider-key model | Security/privacy wording requires verification |
-| Downloads | Provide supported installers and version information | Only list current, tested builds |
-| Documentation | Setup, provider configuration, workflow guides, troubleshooting | Decide whether this lives in Astro content or a separate docs system |
-| Updates / Changelog | Communicate releases and meaningful changes | Publish only confirmed release notes |
-| About / Contact | Explain the project and provide a support path | Owner to confirm contact channel |
+| Home | `/` | Explain the product and who it is for |
+| Features | `/features/` | Capabilities by workflow step, and product boundaries |
+| How it works | `/how-it-works/` | Cast → Story → Generate → Edit → Export |
+| Character consistency | `/character-consistency/` | Character workflow and its limits |
+| Local-first & BYOK | `/local-first-byok/` | Local storage and the provider-key model |
+| Docs | `/docs/` | Conceptual getting-started guides |
+| Download | `/download/` | Release availability |
+| About | `/about/` | What the project is |
+| Not found | `/404.html` | Recovery links |
+
+Not in version 1, because there is no real content or channel yet: Updates / Changelog, Contact / Support, Privacy, Terms.
 
 ## Navigation principles
 - Keep the primary navigation short.
-- Use one clear primary call to action, likely a download action when a stable public release exists.
+- The primary call to action is "See how it works" until a public build exists; then it becomes the download.
 - Do not show download CTAs that lead to unavailable or unverified builds.
 - Make documentation discoverable from product and download pages.
 - Keep legal, privacy, and support links in the footer when their content is ready.
 
 ## Decisions required
-See `OPEN_DECISIONS.md` for audience priority, final sitemap, documentation approach, calls to action, contact channel, and launch scope.
+See `OPEN_DECISIONS.md` for what is still open.

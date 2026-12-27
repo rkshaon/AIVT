@@ -1,5 +1,7 @@
 # Website Roadmap
 
+**Status (2026-12-27):** the owner asked for the whole site in one pass. Phases 1–2 and the docs pages of Phase 3 are implemented. Downloads, support/contact, updates and Phase 4 launch readiness remain.
+
 ## Phase 0 — Product and website decisions
 - Confirm target audiences and primary website conversion goal.
 - Approve initial sitemap and launch scope.

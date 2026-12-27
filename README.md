@@ -2,19 +2,29 @@
 
 This repository is for the official AIVT website.
 
-AIVT is a local-first desktop application for creating short films with generative AI video models. The website's purpose, final sitemap, content system, and deployment approach are being defined.
+AIVT (working name) is a local-first desktop application for creating short films with generative AI video models. This static website explains it. There is no backend.
 
 ## Current status
+Version 1 of the site is implemented. It is not deployed: domain, hosting and product-claim review are still open.
 
-This repository is at the documentation and planning stage. It does not yet contain an Astro application.
+## Development
 
-## Planned frontend direction
+Requires Node.js 22.23.4 or later (`.nvmrc` pins 24.18.0).
 
-- [Astro](https://astro.build/) for the website.
-- [Vue](https://vuejs.org/) for interactive components when needed.
-- Keep most pages content-first and avoid shipping client-side JavaScript without a user-facing reason.
+```sh
+nvm use
+npm install
+npm run dev       # local development server
+npm run verify    # type check, production build, link and metadata checks
+npm run preview   # serve the built site from dist/
+```
 
-Do not treat this as a completed technical specification. See [Open Decisions](docs/OPEN_DECISIONS.md) before scaffolding or integrating external services.
+Set `SITE_URL` (for example in the hosting platform's build settings) once the domain is confirmed. Canonical URLs, the sitemap and the robots `Sitemap:` line are generated only when it is set.
+
+The product name lives in `src/config/site.ts`.
+
+## Technology
+See [Technical direction](docs/TECHNICAL_DIRECTION.md). Check [Open Decisions](docs/OPEN_DECISIONS.md) before integrating any external service.
 
 ## Start here
 
