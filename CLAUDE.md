@@ -9,7 +9,7 @@ Then read:
 - A skill in `.claude/skills/` only when its description matches the task.
 
 ## Current project direction
-This repository is for the AIVT public website, not the AIVT desktop application itself. The site is a static Astro application with no backend. Vue is not installed; add it only when an interaction needs client-side state. Run `npm run verify` before opening a PR (see `README.md`).
+This repository is for the AIVT public website, not the AIVT desktop application itself. The site is a static Astro application with no backend. Vue is not installed; add it only when an interaction needs client-side state. Run `pnpm verify` before opening a PR (see `README.md`).
 
 ## Important boundaries
 - Do not add dependencies unless the issue needs them.
