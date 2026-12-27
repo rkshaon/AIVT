@@ -25,8 +25,11 @@ Do not treat this as a completed technical specification. See [Open Decisions](d
 5. [Website requirements](docs/WEBSITE_REQUIREMENTS.md)
 6. [Information architecture](docs/INFORMATION_ARCHITECTURE.md)
 7. [Technical direction](docs/TECHNICAL_DIRECTION.md)
-8. [Open decisions](docs/OPEN_DECISIONS.md)
-9. [Roadmap](docs/ROADMAP.md)
+8. [Content and SEO guidelines](docs/CONTENT_AND_SEO.md)
+9. [Design direction](docs/DESIGN_DIRECTION.md)
+10. [Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md)
+11. [Open decisions](docs/OPEN_DECISIONS.md)
+12. [Roadmap](docs/ROADMAP.md)
 
 ## Contribution workflow
 

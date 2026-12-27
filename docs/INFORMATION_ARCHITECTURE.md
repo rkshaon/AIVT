@@ -10,6 +10,8 @@ Draft proposal. This structure is not a final sitemap.
 - Resources
 - Download
 
+"Resources" is proposed as a navigation group, not a page of its own. It would link to Documentation and Updates / Changelog, each only once it has real content.
+
 ## Proposed pages
 
 | Page | Purpose | Notes |
