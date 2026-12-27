@@ -32,6 +32,6 @@ Confirmed decisions, plus defaults adopted to get version 1 built. The Rationale
 | Documentation | In this Astro site | 2026-12-27 | Default adopted; owner may change |
 | Content editing | Markdown in Git, no CMS | 2026-12-27 | Default adopted; owner may change |
 | Site language | English only | 2026-12-27 | Default adopted; owner may change |
-| Toolchain | npm; Node.js 22.23.4 or later, 24.18.0 pinned | 2026-12-27 | Astro 7 minimum |
+| Toolchain | pnpm 10.30.3; Node.js 22.23.4 or later, 24.18.0 pinned | 2026-12-27 | pnpm: owner request. Node: Astro 7 minimum |
 | TypeScript | Strict | 2026-12-27 | Default adopted; owner may change |
 | Styling | Plain CSS with custom properties | 2026-12-27 | Default adopted; no extra dependency |

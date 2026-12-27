@@ -3,7 +3,7 @@
 ## Selected direction
 - **Astro**, static output, no backend.
 - **TypeScript** (strict) and plain CSS with custom properties.
-- **npm**; Node.js 22.23.4 or later.
+- **pnpm**; Node.js 22.23.4 or later.
 - Docs are Markdown files in `src/content/docs/`, loaded with Astro content collections.
 - **Vue** may be added for interactive components where client-side behavior provides clear value. It is not installed today.
 

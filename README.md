@@ -9,14 +9,14 @@ Version 1 of the site is implemented. It is not deployed: domain, hosting and pr
 
 ## Development
 
-Requires Node.js 22.23.4 or later (`.nvmrc` pins 24.18.0).
+Requires Node.js 22.23.4 or later (`.nvmrc` pins 24.18.0) and pnpm (`package.json` pins 10.30.3; `corepack enable` provides it if it is missing).
 
 ```sh
 nvm use
-npm install
-npm run dev       # local development server
-npm run verify    # type check, production build, link and metadata checks
-npm run preview   # serve the built site from dist/
+pnpm install
+pnpm dev          # local development server
+pnpm verify       # type check, production build, link and metadata checks
+pnpm preview      # serve the built site from dist/
 ```
 
 Set `SITE_URL` (for example in the hosting platform's build settings) once the domain is confirmed. Canonical URLs, the sitemap and the robots `Sitemap:` line are generated only when it is set.

@@ -1,7 +1,7 @@
 # Deployment and Website Release
 
 ## Status
-The build is `npm run build`, producing static files in `dist/`, served from the root of a domain. No hosting provider, domain, CI/CD workflow or deployment target has been confirmed.
+The build is `pnpm build`, producing static files in `dist/`, served from the root of a domain. No hosting provider, domain, CI/CD workflow or deployment target has been confirmed.
 
 ## Requirements to settle
 - Production domain and DNS ownership.
