@@ -9,9 +9,11 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:host": "astro dev --host",
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
+    "preview:host": "astro preview --host",
     "check:dist": "node scripts/check-dist.mjs",
     "verify": "pnpm check && pnpm build && pnpm check:dist"
   },

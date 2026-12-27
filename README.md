@@ -17,7 +17,11 @@ pnpm install
 pnpm dev          # local development server
 pnpm verify       # type check, production build, link and metadata checks
 pnpm preview      # serve the built site from dist/
+pnpm dev:host     # development server, reachable from your local network
+pnpm preview:host # built site, reachable from your local network
 ```
+
+For the `:host` commands, open the "Network" address printed in the terminal on another device on the same network. Anyone on that network can reach the server, so use them only on networks you trust.
 
 Set `SITE_URL` (for example in the hosting platform's build settings) once the domain is confirmed. Canonical URLs, the sitemap and the robots `Sitemap:` line are generated only when it is set.
 
