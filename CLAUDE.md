@@ -1,0 +1,22 @@
+# Claude Code Instructions
+
+Start by reading `AGENTS.md`. It defines the repository workflow and non-negotiable engineering rules.
+
+Then read:
+- `CONTEXT.md` for the project and product context.
+- `docs/PROJECT_OVERVIEW.md` for the documented AIVT product baseline.
+- The specific planning document(s) relevant to the current issue.
+- A skill in `.claude/skills/` only when its description matches the task.
+
+## Current project direction
+This repository is for the AIVT public website, not the AIVT desktop application itself. The selected frontend direction is Astro with Vue components where interactivity is needed. The application has not yet been scaffolded.
+
+## Important boundaries
+- Do not initialize Astro or add dependencies unless the issue explicitly asks for it.
+- Do not assume the desktop application's backend is the website's content API. Its framework and public API contract have not yet been verified.
+- Do not assume a CMS, hosting provider, domain configuration, analytics provider, form service, or deployment pipeline.
+- Do not publish product claims that have not been verified against the current desktop application.
+- Keep unknown decisions in `docs/OPEN_DECISIONS.md`.
+
+## Working style
+Work issue by issue, inspect before editing, make minimal changes, run relevant checks, commit, and open a PR. Never merge the PR.
