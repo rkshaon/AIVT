@@ -1,7 +1,7 @@
 # Agent Instructions
 
 ## Purpose
-This repository contains the official AIVT website. The current task is documentation and planning only unless an issue explicitly authorizes application work.
+This repository contains the official AIVT website: a static, frontend-only Astro site with no backend. AIVT is a working name, defined in `src/config/site.ts`. Application work still needs an issue that describes it. The integration branch is `dev`.
 
 ## Before every task
 1. Read this file and `CLAUDE.md`.

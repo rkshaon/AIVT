@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NextStep from '../components/NextStep.astro';
+import { site } from '../config/site';
+
+const capabilities = [
+  { title: 'Character management', text: 'Keep each character’s description, appearance details, reference images and views together.', href: '/character-consistency/', link: 'Character consistency' },
+  { title: 'Story development', text: 'Move from a logline to a synopsis, a script and scenes inside the same project.' },
+  { title: 'Takes and selection', text: 'Generate alternatives, refine results and mark the takes you prefer.' },
+  { title: 'Timeline editing and sound', text: 'Arrange material with transitions and text, add music with dialogue ducking, and preview the result.' },
+  { title: 'Project organization', text: 'Projects, scenes, characters and generated takes each have a place.' },
+  { title: 'Local storage and your own key', text: 'Project files stay on your computer, and generation uses your own provider account.', href: '/local-first-byok/', link: 'Local-first & BYOK' },
+];
+---
+
+<Base title="Features" description={`${site.name} capabilities: character management, story development, takes, timeline editing with sound, project organization and local storage.`}>
+  <PageHeader title="What you can do" eyebrow="Features">
+    <p>The capabilities that help you keep a short film organized, from characters to the final cut.</p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid">
+        {capabilities.map((item) => (
+          <li class="card">
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+            {item.href && <p><a href={item.href}>{item.link}</a></p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>What {site.name} is not</h2>
+      <p>Knowing the limits helps you decide whether it fits your work.</p>
+      <ul>
+        <li>Not a one-click text-to-video generator.</li>
+        <li>Not a real-time collaborative editing platform.</li>
+        <li>Not a long-form professional editing suite. It is built around short-form work.</li>
+      </ul>
+    </div>
+  </section>
+
+  <NextStep title="See how the steps fit together" href="/how-it-works/" label="How it works" />
+</Base>
+
+<style>
+  .grid h2 { font-size: 1.3rem; }
+</style>

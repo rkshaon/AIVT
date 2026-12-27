@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getDocs } from '../../config/docs';
+
+export async function getStaticPaths() {
+  const docs = await getDocs();
+  return docs.map((doc, i) => ({
+    params: { slug: doc.id },
+    props: { doc, previous: docs[i - 1], next: docs[i + 1] },
+  }));
+}
+
+const { doc, previous, next } = Astro.props;
+const { Content } = await render(doc);
+---
+
+<Base title={doc.data.title} description={doc.data.description}>
+  <PageHeader title={doc.data.title} eyebrow="Docs">
+    <p>{doc.data.description}</p>
+  </PageHeader>
+
+  <article class="section">
+    <div class="wrap narrow">
+      <Content />
+      <nav class="pager" aria-label="Guides">
+        {previous && <a href={`/docs/${previous.id}/`}>← {previous.data.title}</a>}
+        <a href="/docs/">All guides</a>
+        {next && <a href={`/docs/${next.id}/`}>{next.data.title} →</a>}
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+</style>

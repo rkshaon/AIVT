@@ -1,0 +1,42 @@
+export const workflow = [
+  {
+    id: 'cast',
+    name: 'Cast',
+    summary: 'Create your characters before you generate a single shot.',
+    story: "You describe who is in the film: each character's appearance, reference images and views. It comes first because every later scene depends on knowing who is in it. What you record here is what you check generated takes against.",
+    details: ['Characters and their descriptions', 'Appearance details', 'Reference images', 'Character views'],
+    outcome: 'A cast you can return to from any scene.',
+  },
+  {
+    id: 'story',
+    name: 'Story',
+    summary: 'Turn an idea into scenes.',
+    story: "You work from a logline to a synopsis, a script and then individual scenes. Settling the story before generating helps you spend effort only on shots the film needs. The scenes become your list of what to make next.",
+    details: ['Logline', 'Synopsis', 'Script', 'Scenes'],
+    outcome: 'A scene-by-scene plan for what needs to be generated.',
+  },
+  {
+    id: 'generate',
+    name: 'Generate',
+    summary: 'Make video takes and keep the ones that work.',
+    story: "For each scene you generate video takes, explore alternatives and refine the ones that are close. This is where the written plan meets what a model actually produces, so expect several attempts. The takes you select move on to the edit.",
+    details: ['Video takes', 'Alternative versions', 'Refinements', 'Your preferred takes'],
+    outcome: 'A chosen take for each moment you need.',
+  },
+  {
+    id: 'edit',
+    name: 'Edit',
+    summary: 'Assemble the film on a timeline.',
+    story: "You arrange the selected takes on a timeline, add transitions and text, and bring in music, which can duck under dialogue. Editing comes after selection so you are shaping pacing rather than hunting through attempts. Preview the cut until it plays as one film.",
+    details: ['Timeline arrangement', 'Transitions and text', 'Music and dialogue ducking', 'Preview'],
+    outcome: 'A cut that plays as one film.',
+  },
+  {
+    id: 'export',
+    name: 'Export',
+    summary: 'Turn the finished timeline into your short film.',
+    story: "You export the assembled timeline as your short film. It comes last because it captures the cut as you have arranged it. The result is a video you can keep and share.",
+    details: ['The assembled timeline'],
+    outcome: 'A final video on your own computer.',
+  },
+];

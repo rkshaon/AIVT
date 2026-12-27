@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NextStep from '../components/NextStep.astro';
+import { site } from '../config/site';
+---
+
+<Base title="Character consistency" description={`How ${site.name} treats characters as a central part of filmmaking, and what generative video still cannot promise.`}>
+  <PageHeader title="Keeping a character recognizable" eyebrow="Character consistency">
+    <p>A story falls apart when the lead looks like someone else in every shot. {site.name} makes characters a starting point, not an afterthought.</p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>A workflow built around the cast</h2>
+      <ul class="grid">
+        <li class="card"><h3>Define once</h3><p>Write each character's description and appearance details in one place.</p></li>
+        <li class="card"><h3>Collect references</h3><p>Keep reference images and character views with the character they describe.</p></li>
+        <li class="card"><h3>Compare and choose</h3><p>Generate alternative takes, check them against your references and keep the closest.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>The honest limit</h2>
+      <p>Consistency is <strong>not guaranteed</strong>. Generative video models can change faces, clothing, proportions or style between takes, and results vary from one model to another.</p>
+      <p>Organizing your cast helps you work toward consistency and notice drift. Expect to generate more than one take for shots where a character must look right.</p>
+      <p><a href="/docs/preparing-characters/">Tips for preparing characters</a></p>
+    </div>
+  </section>
+
+  <NextStep title="See where casting fits" href="/how-it-works/" label="How it works" />
+</Base>

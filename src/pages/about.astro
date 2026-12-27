@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import NextStep from '../components/NextStep.astro';
+import { site } from '../config/site';
+---
+
+<Base title="About" description={`${site.name} is a desktop application that gives AI-assisted short filmmaking an organized workflow.`}>
+  <PageHeader title={`About ${site.name}`} eyebrow="About">
+    <p>A tool for people who want to make short films with generative AI and keep hold of the creative decisions.</p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>The idea</h2>
+      <p>Generating a clip is easy to start and hard to turn into a film. Characters drift, good takes get lost and the edit happens somewhere else. {site.name} brings casting, writing, generation and editing into one organized workflow.</p>
+      <h2>What guides it</h2>
+      <ul>
+        <li>The creator chooses; the model proposes.</li>
+        <li>Characters matter as much as shots.</li>
+        <li>Your project files belong on your computer.</li>
+      </ul>
+      <p>“{site.name}” is the working name of the product.</p>
+    </div>
+  </section>
+
+  <NextStep title="See what it does" href="/features/" label="Features" />
+</Base>

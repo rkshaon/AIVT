@@ -1,0 +1,19 @@
+---
+// Abstract illustration of one workflow step; not a picture of the app's interface.
+interface Props {
+  step: string;
+}
+const { step } = Astro.props;
+---
+
+<svg viewBox="0 0 160 90" aria-hidden="true" focusable="false">
+  {step === 'cast' && <g><circle cx="58" cy="36" r="13" /><path d="M36 74a22 22 0 0 1 44 0z" /><circle cx="108" cy="42" r="10" opacity=".55" /><path d="M91 74a17 17 0 0 1 34 0z" opacity=".55" /></g>}
+  {step === 'story' && <g><rect x="34" y="20" width="92" height="7" rx="3" /><rect x="34" y="36" width="74" height="7" rx="3" opacity=".55" /><rect x="34" y="52" width="84" height="7" rx="3" opacity=".55" /><rect x="34" y="68" width="50" height="7" rx="3" opacity=".55" /></g>}
+  {step === 'generate' && <g><rect x="20" y="26" width="34" height="38" rx="4" opacity=".55" /><rect x="63" y="20" width="34" height="50" rx="4" /><rect x="106" y="26" width="34" height="38" rx="4" opacity=".55" /></g>}
+  {step === 'edit' && <g><rect x="18" y="26" width="52" height="16" rx="3" /><rect x="74" y="26" width="68" height="16" rx="3" opacity=".55" /><rect x="18" y="50" width="96" height="10" rx="3" opacity=".55" /><rect x="90" y="16" width="3" height="56" /></g>}
+  {step === 'export' && <path d="M64 24l40 21-40 21z" />}
+</svg>
+
+<style>
+  svg { display: block; width: 100%; border-radius: 4px; background: #2a2722; fill: #e08a5f; }
+</style>

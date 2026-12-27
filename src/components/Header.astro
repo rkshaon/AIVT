@@ -1,0 +1,57 @@
+---
+import { navLinks, site } from '../config/site';
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">{site.name}</a>
+    <button type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        {navLinks.map((link) => (
+          <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Without JavaScript the links stay visible; with it, small screens get a toggle.
+  const header = document.querySelector('header')!;
+  const button = header.querySelector('button')!;
+  const setOpen = (open: boolean) => {
+    button.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('open', open);
+  };
+  button.hidden = false;
+  header.classList.add('enhanced');
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && header.classList.contains('open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+</script>
+
+<style>
+  header { border-bottom: 1px solid var(--line); background: var(--surface); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 0.9rem; }
+  .brand { font: 700 1.4rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: 0.04em; }
+  button { display: none; font: inherit; background: none; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.4rem 0.9rem; cursor: pointer; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+  nav a { display: inline-block; padding-block: 0.35rem; color: var(--ink); text-decoration: none; font-size: 0.975rem; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--accent); }
+  nav a[aria-current] { border-bottom-color: var(--accent); }
+
+  @media (max-width: 52rem) {
+    header.enhanced button { display: inline-block; }
+    header.enhanced nav { display: none; width: 100%; }
+    header.enhanced.open nav { display: block; }
+    header.enhanced ul { flex-direction: column; }
+    nav a { padding-block: 0.6rem; }
+  }
+</style>

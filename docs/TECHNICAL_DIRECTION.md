@@ -1,9 +1,11 @@
 # Technical Direction
 
 ## Selected direction
-- **Astro** is the selected framework direction for the website.
-- **Vue** may be used for interactive UI components where client-side behavior provides clear value.
-- Prefer Astro-rendered pages and content-first delivery by default.
+- **Astro**, static output, no backend.
+- **TypeScript** (strict) and plain CSS with custom properties.
+- **npm**; Node.js 22.23.4 or later.
+- Docs are Markdown files in `src/content/docs/`, loaded with Astro content collections.
+- **Vue** may be added for interactive components where client-side behavior provides clear value. It is not installed today.
 
 ## Architectural principles
 - Use Astro pages/layouts for the majority of the site.
@@ -16,20 +18,11 @@
 - Preserve crawlability and meaningful metadata.
 
 ## Not yet decided
-- Whether TypeScript is mandatory for all website source.
-- Node.js and package-manager versions.
-- Astro version and project structure.
-- CSS framework or styling approach.
-- Content storage: Astro Content Collections / Markdown, external CMS, or another approach.
-- Whether documentation belongs in this Astro app or a separate docs platform.
-- Whether the website needs a backend API at all.
-- Hosting, build, preview, and deployment platform.
+- Hosting, preview and deployment platform.
+- Production domain.
 
 ## Backend caution
-The desktop product's backend technology and API contract have not been verified for this website. Do not assume it should be integrated. A marketing and documentation website may not need a backend initially.
+The website needs no backend. Do not integrate the desktop product's backend without a new, confirmed requirement.
 
 ## Dependency policy
 Do not add integrations or dependencies speculatively. For each dependency, document the requirement it satisfies and consider whether Astro's built-in capabilities are sufficient.
-
-## Scaffold gate
-Do not initialize the Astro application until the owner confirms the open decisions that materially affect the initial scaffold. See `OPEN_DECISIONS.md`.

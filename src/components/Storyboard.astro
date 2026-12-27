@@ -1,0 +1,30 @@
+---
+// Abstract illustration of the workflow; deliberately not a picture of the app's interface.
+import StepFrame from './StepFrame.astro';
+import { workflow } from '../config/workflow';
+---
+
+<ol class="strip" aria-label="The workflow in order">
+  {workflow.map((step, i) => (
+    <li>
+      <a href={`/how-it-works/#${step.id}`}>
+        <span class="frame"><StepFrame step={step.id} /></span>
+        <span class="label"><span class="num">{i + 1}</span> {step.name}</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .strip { list-style: none; margin: 0; padding: 1rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; background: var(--night); border-radius: var(--radius); }
+  a { display: block; color: #fff; text-decoration: none; }
+  a:hover .frame { border-color: #f0b08f; }
+  a:focus-visible { outline-color: #f0b08f; }
+  .frame { display: block; border: 2px solid #4a453e; border-radius: 6px; }
+  .label { display: block; margin-top: 0.5rem; font-weight: 600; }
+  .num { color: var(--night-muted); font-weight: 400; margin-right: 0.2rem; }
+
+  @media (max-width: 40rem) {
+    .strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
