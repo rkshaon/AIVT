@@ -27,6 +27,30 @@ Set `SITE_URL` (for example in the hosting platform's build settings) once the d
 
 The product name lives in `src/config/site.ts`.
 
+## Docker
+
+The site can be built and served as a container: static files behind nginx, no Node in the runtime image.
+
+```sh
+docker compose up --build   # serves the site at http://localhost:8080
+```
+
+Or without compose:
+
+```sh
+docker build -t aivt-website .
+docker run --rm -p 8080:80 aivt-website
+```
+
+`SITE_URL` is an optional build arg; when set, the sitemap and canonical URLs are generated:
+
+```sh
+SITE_URL=https://example.com docker compose up --build
+# or: docker build --build-arg SITE_URL=https://example.com -t aivt-website .
+```
+
+The image is one way to serve the site; the hosting provider is still an open decision ([Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md)).
+
 ## Landing pages
 Campaign pages live at `/launch/waitlist/`, `/launch/contact/` and `/launch/how-it-works/`. Set `waitlistUrl` and `contactEmail` in `src/config/landing.ts`; a page with an empty value appears in `pnpm dev` but is left out of production builds. The pages are not linked from the site and are hidden from search engines. Social preview images need `SITE_URL`.
 

@@ -1,0 +1,8 @@
+# Keep the Docker build context to sources only.
+.git
+.claude
+.astro
+node_modules
+dist
+.env
+.env.*

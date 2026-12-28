@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        # Optional: set SITE_URL (e.g. SITE_URL=https://example.com docker compose up --build)
+        # to generate sitemap and canonical URLs.
+        SITE_URL: ${SITE_URL:-}
+    ports:
+      - "8080:80"
