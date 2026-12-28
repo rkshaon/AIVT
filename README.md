@@ -49,7 +49,11 @@ SITE_URL=https://example.com docker compose up --build
 # or: docker build --build-arg SITE_URL=https://example.com -t aivt-website .
 ```
 
-The image is one way to serve the site; the hosting provider is still an open decision ([Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md)).
+The image is what the deploy workflow runs on the server ([Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md)).
+
+## Deployment
+
+GitHub Actions (`.github/workflows/deploy.yml`) verifies pull requests with `pnpm verify` and deploys the Docker container to the owner's server over SSH on every push to `dev` (manual runs and rollbacks via `workflow_dispatch`). Required GitHub configuration and server prerequisites are in [Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md).
 
 ## Landing pages
 Campaign pages live at `/launch/waitlist/`, `/launch/contact/` and `/launch/how-it-works/`. Set `waitlistUrl` and `contactEmail` in `src/config/landing.ts`; a page with an empty value appears in `pnpm dev` but is left out of production builds. The pages are not linked from the site and are hidden from search engines. Social preview images need `SITE_URL`.

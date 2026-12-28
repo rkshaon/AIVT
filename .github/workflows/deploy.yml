@@ -1,0 +1,125 @@
+name: CI and deploy
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a deploy in progress; let superseded runs queue instead.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: pnpm verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Enable pnpm (version pinned by packageManager)
+        run: corepack enable
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Type check, build and check dist
+        run: pnpm verify
+
+  deploy:
+    name: Deploy to server
+    # Pull requests only get the verify job. Pushes to dev and manual runs
+    # (used for re-deploys and rollbacks) deploy.
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    # The production environment can later require reviewers before deploy.
+    environment: production
+    env:
+      IMAGE: aivt-website:${{ github.sha }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      SSH_HOST: ${{ vars.SSH_HOST }}
+      SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+      DEPLOY_BIND: ${{ vars.DEPLOY_BIND || '127.0.0.1' }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '8080' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check configuration
+        env:
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          missing=""
+          [ -n "$SITE_URL" ] || missing="$missing SITE_URL (vars)"
+          [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST (vars)"
+          [ -n "$SSH_KNOWN_HOSTS" ] || missing="$missing SSH_KNOWN_HOSTS (vars)"
+          [ -n "$SSH_PRIVATE_KEY" ] || missing="$missing SSH_PRIVATE_KEY (secrets)"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing required configuration:$missing — see docs/DEPLOYMENT_AND_RELEASE.md"
+            exit 1
+          fi
+
+      - name: Build image
+        run: docker build --build-arg SITE_URL="$SITE_URL" -t "$IMAGE" .
+
+      - name: Package image
+        run: docker save "$IMAGE" | gzip > "$RUNNER_TEMP/aivt-website.tar.gz"
+
+      - name: Configure SSH
+        env:
+          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+
+      - name: Copy image to server
+        run: |
+          scp -i "$HOME/.ssh/deploy_key" -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -P "$SSH_PORT" \
+            "$RUNNER_TEMP/aivt-website.tar.gz" "$SSH_HOST:/tmp/aivt-website-$GITHUB_SHA.tar.gz"
+
+      - name: Deploy on server
+        run: |
+          ssh -i "$HOME/.ssh/deploy_key" -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -p "$SSH_PORT" "$SSH_HOST" bash -s <<EOF
+          set -euo pipefail
+
+          # nginx needs a moment before it accepts connections.
+          wait_up() {
+            for attempt in {1..30}; do
+              if curl -fsS "\$1" > /dev/null 2>&1; then
+                return 0
+              fi
+              sleep 1
+            done
+            echo "site did not come up: \$1" >&2
+            return 1
+          }
+
+          tarball=/tmp/aivt-website-$GITHUB_SHA.tar.gz
+          gunzip -c "\$tarball" | docker load
+
+          # Health-check the new image on a spare container first. If this
+          # fails, the running site is left untouched.
+          docker rm -f aivt-website-next 2>/dev/null || true
+          docker run -d --name aivt-website-next -p "127.0.0.1:$((DEPLOY_PORT + 1)):80" "$IMAGE"
+          wait_up "http://127.0.0.1:$((DEPLOY_PORT + 1))/"
+          docker rm -f aivt-website-next
+
+          # Swap in the new container. SHA-tagged images stay on the server
+          # for rollbacks.
+          docker rm -f aivt-website 2>/dev/null || true
+          docker run -d --name aivt-website --restart unless-stopped -p "$DEPLOY_BIND:$DEPLOY_PORT:80" "$IMAGE"
+          wait_up "http://127.0.0.1:$DEPLOY_PORT/"
+
+          rm -f "\$tarball"
+          docker image prune -f
+          EOF
