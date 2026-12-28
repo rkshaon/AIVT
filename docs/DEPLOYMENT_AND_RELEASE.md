@@ -16,22 +16,7 @@ Still unsettled: production DNS records, TLS termination on the server, deployme
 Pull requests run checks only; there are no preview deployments.
 
 ### GitHub configuration
-Repository variables:
-
-| Variable | Required | Default | Purpose |
-|---|---|---|---|
-| `SITE_URL` | yes | — | Production domain, baked into the build (sitemap, canonical URLs) |
-| `SSH_HOST` | yes | — | SSH target, e.g. `deploy@203.0.113.10` |
-| `SSH_KNOWN_HOSTS` | yes | — | Pinned host key(s): output of `ssh-keyscan -t ed25519,rsa your-server` |
-| `SSH_PORT` | no | `22` | SSH port |
-| `DEPLOY_BIND` | no | `127.0.0.1` | Interface the container publishes on (`0.0.0.0` only if nothing else fronts it) |
-| `DEPLOY_PORT` | no | `8080` | Port the container publishes on |
-
-Repository secret:
-
-| Secret | Purpose |
-|---|---|
-| `SSH_PRIVATE_KEY` | Private key whose public half is in `~/.ssh/authorized_keys` on the server |
+The workflow's variables (`SITE_URL`, `SSH_HOST`, `SSH_KNOWN_HOSTS`, `SSH_PORT`, `DEPLOY_BIND`, `DEPLOY_PORT`) and its one secret (`SSH_PRIVATE_KEY`), with setup and rotation steps, are documented in [GitHub Actions configuration](GITHUB_ACTIONS.md).
 
 ### Server prerequisites
 - Docker Engine and `curl`.
