@@ -144,7 +144,7 @@ jobs:
                 container_name: aivt-website
                 image: ghcr.io/rkshaon/aivt:latest
                 ports:
-                  - "127.0.0.1:8081:80"
+                  - "127.0.0.1:3002:80"
                 restart: unless-stopped
             EOF
 

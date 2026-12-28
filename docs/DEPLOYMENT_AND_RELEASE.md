@@ -29,7 +29,7 @@ Repository secrets (**Settings → Secrets and variables → Actions → Secrets
 
 ### Server prerequisites
 - Docker Engine with the Docker Compose plugin.
-- A TLS-terminating reverse proxy pointing the production domain at `127.0.0.1:8081` (where the compose file publishes the container); the container serves plain HTTP only.
+- A TLS-terminating reverse proxy pointing the production domain at `127.0.0.1:3002` (where the compose file publishes the container); the container serves plain HTTP only.
 - DNS pointing the production domain at the server.
 
 ### Rollback
