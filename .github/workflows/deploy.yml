@@ -32,7 +32,9 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Install pnpm
-        uses: pnpm/setup@v2
+        # pnpm/action-setup (not pnpm/setup): this repo pins pnpm 10.30.3,
+        # and pnpm/setup only installs pnpm v11+.
+        uses: pnpm/action-setup@v6
         with:
           version: 10.30.3
 
