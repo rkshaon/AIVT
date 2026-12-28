@@ -1,125 +1,157 @@
-name: CI and deploy
+name: CI/CD Pipeline
+
+run-name: >
+  ${{ github.event_name == 'pull_request'
+  && format('PR #{0}: {1}', github.event.pull_request.number, github.event.pull_request.title)
+  || format('{0}: {1}', github.ref_name, github.event.head_commit.message) }}
 
 on:
   push:
-    branches: [dev]
+    branches: ["dev"]
   pull_request:
-    branches: [dev]
-  workflow_dispatch:
+    branches: ["dev"]
 
 permissions:
   contents: read
+  packages: write
 
-# Never cancel a deploy in progress; let superseded runs queue instead.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+env:
+  REGISTRY: ghcr.io
+  # Lowercase on purpose: GHCR rejects uppercase image names (repo is "AIVT").
+  IMAGE_NAME: rkshaon/aivt
 
 jobs:
-  verify:
-    name: pnpm verify
+# ---------------------------------------------------------
+# Job 1: Type Check & Build
+# ---------------------------------------------------------
+  test:
+    name: Type Check & Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install pnpm
+        uses: pnpm/setup@v2
+        with:
+          version: 10.30.3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
-      - name: Enable pnpm (version pinned by packageManager)
-        run: corepack enable
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Type check, build and check dist
+
+      - name: Run checks
         run: pnpm verify
 
-  deploy:
-    name: Deploy to server
-    # Pull requests only get the verify job. Pushes to dev and manual runs
-    # (used for re-deploys and rollbacks) deploy.
-    if: github.event_name != 'pull_request'
-    needs: verify
+    # ---------------------------------------------------------
+    # Job 2: Build Docker Image
+    #
+    # Runs in parallel with checks.
+    #
+    # For pull requests:
+    # - Build and validate the Docker image
+    # - Do not push the image
+    #
+    # For pushes to dev:
+    # - Build and push the Docker image to GHCR
+    # ---------------------------------------------------------
+
+  docker-release:
+    name: Build & Push Docker Image
     runs-on: ubuntu-latest
-    # The production environment can later require reviewers before deploy.
-    environment: production
-    env:
-      IMAGE: aivt-website:${{ github.sha }}
-      SITE_URL: ${{ vars.SITE_URL }}
-      SSH_HOST: ${{ vars.SSH_HOST }}
-      SSH_PORT: ${{ vars.SSH_PORT || '22' }}
-      DEPLOY_BIND: ${{ vars.DEPLOY_BIND || '127.0.0.1' }}
-      DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '8080' }}
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v5
 
-      - name: Check configuration
-        env:
-          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-        run: |
-          missing=""
-          [ -n "$SITE_URL" ] || missing="$missing SITE_URL (vars)"
-          [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST (vars)"
-          [ -n "$SSH_KNOWN_HOSTS" ] || missing="$missing SSH_KNOWN_HOSTS (vars)"
-          [ -n "$SSH_PRIVATE_KEY" ] || missing="$missing SSH_PRIVATE_KEY (secrets)"
-          if [ -n "$missing" ]; then
-            echo "::error::Missing required configuration:$missing — see docs/DEPLOYMENT_AND_RELEASE.md"
-            exit 1
-          fi
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
 
-      - name: Build image
-        run: docker build --build-arg SITE_URL="$SITE_URL" -t "$IMAGE" .
+      - name: Log in to GitHub Container Registry (GHCR)
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/dev')
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Package image
-        run: docker save "$IMAGE" | gzip > "$RUNNER_TEMP/aivt-website.tar.gz"
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=,suffix=,format=short
+            type=raw,value=latest
 
-      - name: Configure SSH
-        env:
-          SSH_KNOWN_HOSTS: ${{ vars.SSH_KNOWN_HOSTS }}
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-        run: |
-          mkdir -p "$HOME/.ssh"
-          chmod 700 "$HOME/.ssh"
-          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
-          chmod 600 "$HOME/.ssh/deploy_key"
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/dev') }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            SITE_URL=${{ secrets.SITE_URL }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-      - name: Copy image to server
-        run: |
-          scp -i "$HOME/.ssh/deploy_key" -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -P "$SSH_PORT" \
-            "$RUNNER_TEMP/aivt-website.tar.gz" "$SSH_HOST:/tmp/aivt-website-$GITHUB_SHA.tar.gz"
+    # ---------------------------------------------------------
+    # Job 3: Deploy to VPS
+    #
+    # Runs only for pushes to dev.
+    # Deployment waits for BOTH checks and Docker build/push.
+    # ---------------------------------------------------------
 
-      - name: Deploy on server
-        run: |
-          ssh -i "$HOME/.ssh/deploy_key" -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -p "$SSH_PORT" "$SSH_HOST" bash -s <<EOF
-          set -euo pipefail
+  deploy:
+    name: Deploy to VPS
+    runs-on: ubuntu-latest
 
-          # nginx needs a moment before it accepts connections.
-          wait_up() {
-            for attempt in {1..30}; do
-              if curl -fsS "\$1" > /dev/null 2>&1; then
-                return 0
-              fi
-              sleep 1
-            done
-            echo "site did not come up: \$1" >&2
-            return 1
-          }
+    environment:
+      name: production
 
-          tarball=/tmp/aivt-website-$GITHUB_SHA.tar.gz
-          gunzip -c "\$tarball" | docker load
+    needs: [test, docker-release]
 
-          # Health-check the new image on a spare container first. If this
-          # fails, the running site is left untouched.
-          docker rm -f aivt-website-next 2>/dev/null || true
-          docker run -d --name aivt-website-next -p "127.0.0.1:$((DEPLOY_PORT + 1)):80" "$IMAGE"
-          wait_up "http://127.0.0.1:$((DEPLOY_PORT + 1))/"
-          docker rm -f aivt-website-next
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/dev')
 
-          # Swap in the new container. SHA-tagged images stay on the server
-          # for rollbacks.
-          docker rm -f aivt-website 2>/dev/null || true
-          docker run -d --name aivt-website --restart unless-stopped -p "$DEPLOY_BIND:$DEPLOY_PORT:80" "$IMAGE"
-          wait_up "http://127.0.0.1:$DEPLOY_PORT/"
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || '22' }}
 
-          rm -f "\$tarball"
-          docker image prune -f
-          EOF
+          script: |
+            # 1. Navigate to your project directory on the VPS
+            sudo mkdir -p /var/www/aivt.rkshaon.info
+            sudo chown -R ${{ secrets.SSH_USER }}:${{ secrets.SSH_USER }} /var/www/aivt.rkshaon.info || true
+            cd /var/www/aivt.rkshaon.info
+
+            # 2. Re-create or update docker-compose.yml on target machine if needed
+            cat << 'EOF' > docker-compose.yml
+            services:
+              web:
+                container_name: aivt-website
+                image: ghcr.io/rkshaon/aivt:latest
+                ports:
+                  - "127.0.0.1:8080:80"
+                restart: unless-stopped
+            EOF
+
+            # 3. Log in to GitHub Container Registry inside VPS
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+            # 4. Pull the latest image and restart service
+            docker compose pull
+            docker compose up -d --remove-orphans
+
+            # 5. Clean up dangling images
+            docker image prune -f

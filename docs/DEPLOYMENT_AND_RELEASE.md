@@ -8,25 +8,32 @@ Confirmed 2026-12-28: the site runs as a Docker container (`Dockerfile`, `docker
 Still unsettled: production DNS records, TLS termination on the server, deployment approval, analytics, and error monitoring.
 
 ## CI/CD (GitHub Actions)
-`.github/workflows/deploy.yml` runs two jobs:
+The pipeline mirrors the `bestcomputerhub.com` setup. `.github/workflows/deploy.yml` runs three jobs:
 
-- **verify** — `pnpm verify` (type check, production build, link and metadata checks) for every pull request targeting `dev` and every push to `dev`.
-- **deploy** — pushes to `dev` and manual runs only: builds the Docker image with `SITE_URL`, copies it to the server over SSH, health-checks it on a temporary container, then swaps it in as the `aivt-website` container. SHA-tagged images stay on the server for rollbacks.
+- **test** — `pnpm verify` (type check, production build, link and metadata checks) on pull requests and pushes.
+- **docker-release** — parallel with test: builds the Docker image and pushes it to GHCR (`ghcr.io/rkshaon/aivt:latest`, plus branch and short-SHA tags). Pull requests build and validate the image but do not push.
+- **deploy** — pushes to `dev` only: over SSH it writes a `docker-compose.yml` into `/var/www/aivt.rkshaon.info` on the server, logs into GHCR, and runs `docker compose pull && up -d --remove-orphans`. The deploy creates the directory itself; nothing needs to exist beforehand.
 
-Pull requests run checks only; there are no preview deployments.
+Pull requests run checks and a test build only; there are no preview deployments.
 
 ### GitHub configuration
-The workflow's variables (`SITE_URL`, `SSH_HOST`, `SSH_KNOWN_HOSTS`, `SSH_PORT`, `DEPLOY_BIND`, `DEPLOY_PORT`) and its one secret (`SSH_PRIVATE_KEY`), with setup and rotation steps, are documented in [GitHub Actions configuration](GITHUB_ACTIONS.md).
+Repository secrets (**Settings → Secrets and variables → Actions → Secrets**):
+
+| Secret | Example | Purpose |
+|---|---|---|
+| `SITE_URL` | `https://aivt.rkshaon.info` | Production domain, baked into the image at build time (sitemap, canonical URLs) |
+| `SSH_HOST` | `103.25.122.117` | Server address |
+| `SSH_USER` | `shaon` | SSH user; must be able to run `docker` |
+| `SSH_PRIVATE_KEY` | — | Private key authorized for `SSH_USER` on the server |
+| `SSH_PORT` | `22` | Optional; defaults to `22` |
 
 ### Server prerequisites
-- Docker Engine and `curl`.
-- A TLS-terminating reverse proxy or load balancer pointing at `DEPLOY_BIND:DEPLOY_PORT`; the container serves plain HTTP only.
+- Docker Engine with the Docker Compose plugin.
+- A TLS-terminating reverse proxy pointing the production domain at `127.0.0.1:8080` (where the compose file publishes the container); the container serves plain HTTP only.
 - DNS pointing the production domain at the server.
 
 ### Rollback
-Every deploy leaves previous SHA-tagged images on the server. Either:
-- Run the workflow manually (Actions → CI and deploy → Run workflow) from the last good commit, or
-- On the server: `docker rm -f aivt-website && docker run -d --name aivt-website --restart unless-stopped -p 127.0.0.1:8080:80 aivt-website:<good-sha>`
+On the server: `cd /var/www/aivt.rkshaon.info`, change the image tag in `docker-compose.yml` to a previous `ghcr.io/rkshaon/aivt:<short-sha>`, then `docker compose up -d`. Or re-run the deploy from the last good commit.
 
 ## Requirements to settle
 - Production DNS records and TLS termination on the server.
@@ -45,7 +52,7 @@ If the website links to desktop installers or release notes:
 
 ## Security
 - Never commit API keys, tokens, credentials, or private environment files.
-- Prefer no secrets at all for a static marketing site. The one accepted secret is `SSH_PRIVATE_KEY`, which grants deploy access to the server; keep it only in the GitHub Actions secret store and rotate it if it leaks.
+- Prefer no secrets at all for a static marketing site. The accepted secrets are the deployment ones (`SITE_URL`, `SSH_HOST`, `SSH_USER`, `SSH_PRIVATE_KEY`, optional `SSH_PORT`); the key grants deploy access to the server — keep them only in the GitHub Actions secret store and rotate the key if it leaks.
 - If a future integration requires secrets, document the data flow and store secrets only in the deployment platform's secret manager.
 - Do not expose private provider credentials in browser-delivered code.
 

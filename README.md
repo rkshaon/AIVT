@@ -53,7 +53,7 @@ The image is what the deploy workflow runs on the server ([Deployment and releas
 
 ## Deployment
 
-GitHub Actions (`.github/workflows/deploy.yml`) verifies pull requests with `pnpm verify` and deploys the Docker container to the owner's server over SSH on every push to `dev` (manual runs and rollbacks via `workflow_dispatch`). Server prerequisites and deploy behavior are in [Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md); the workflow's variables and secret are documented in [GitHub Actions configuration](docs/GITHUB_ACTIONS.md).
+GitHub Actions (`.github/workflows/deploy.yml`) runs the checks, pushes the Docker image to GHCR, and deploys it on the owner's server the same way `bestcomputerhub.com` does: a `docker-compose.yml` in `/var/www/aivt.rkshaon.info` pulls `ghcr.io/rkshaon/aivt:latest` and runs it. Every push to `dev` deploys; pull requests run checks and a test build. See [Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md).
 
 ## Landing pages
 Campaign pages live at `/launch/waitlist/`, `/launch/contact/` and `/launch/how-it-works/`. Set `waitlistUrl` and `contactEmail` in `src/config/landing.ts`; a page with an empty value appears in `pnpm dev` but is left out of production builds. The pages are not linked from the site and are hidden from search engines. Social preview images need `SITE_URL`.
@@ -73,10 +73,9 @@ See [Technical direction](docs/TECHNICAL_DIRECTION.md). Check [Open Decisions](d
 8. [Content and SEO guidelines](docs/CONTENT_AND_SEO.md)
 9. [Design direction](docs/DESIGN_DIRECTION.md)
 10. [Deployment and release](docs/DEPLOYMENT_AND_RELEASE.md)
-11. [GitHub Actions configuration](docs/GITHUB_ACTIONS.md)
-12. [Open decisions](docs/OPEN_DECISIONS.md)
-13. [Roadmap](docs/ROADMAP.md)
-14. [Claims to verify before launch](docs/CLAIMS_TO_VERIFY.md)
+11. [Open decisions](docs/OPEN_DECISIONS.md)
+12. [Roadmap](docs/ROADMAP.md)
+13. [Claims to verify before launch](docs/CLAIMS_TO_VERIFY.md)
 
 ## Contribution workflow
 

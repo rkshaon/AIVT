@@ -34,8 +34,8 @@ Confirmed decisions, plus defaults adopted to get version 1 built. The Rationale
 | TypeScript | Strict | 2026-12-27 | Default adopted; owner may change |
 | Styling | Plain CSS with custom properties | 2026-12-27 | Default adopted; no extra dependency |
 | Landing pages | Three campaign pages: waitlist, contact, how it works | 2026-12-27 | Owner request |
-| Domain | Owner has a production domain; its value lives in the `SITE_URL` GitHub Actions variable and is intentionally not recorded in this repository | 2026-12-28 | Owner confirmed |
+| Domain | Owner has a production domain; its value lives in the `SITE_URL` GitHub Actions secret and is intentionally not recorded in this repository | 2026-12-28 | Owner confirmed |
 | Hosting | Owner's own server (VPS) running Docker | 2026-12-28 | Owner confirmed |
-| Deployment | GitHub Actions (`.github/workflows/deploy.yml`): `pnpm verify` on pull requests, deploy the Docker container over SSH on push to `dev` and manual dispatch | 2026-12-28 | Owner request |
-| Preview deployments | None for now; pull requests run checks only | 2026-12-28 | Owner request; revisit if needed |
-| SITE_URL | Supplied as a GitHub Actions repository variable at build time, not committed | 2026-12-28 | Owner request |
+| Deployment | GitHub Actions, same pattern as `bestcomputerhub.com`: push the image to GHCR, deploy via `docker-compose.yml` in `/var/www/aivt.rkshaon.info` on the VPS; every push to `dev` deploys, pull requests run checks and a test build | 2026-12-29 | Owner request |
+| Preview deployments | None for now; pull requests run checks and a test build | 2026-12-28 | Owner request; revisit if needed |
+| SITE_URL | Supplied as a GitHub Actions secret, baked into the image at build time, not committed | 2026-12-29 | Owner request |
