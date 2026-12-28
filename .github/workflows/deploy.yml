@@ -56,12 +56,12 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         run: |
           missing=""
-          [ -n "$SITE_URL" ] || missing="$missing SITE_URL (vars)"
-          [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST (vars)"
-          [ -n "$SSH_KNOWN_HOSTS" ] || missing="$missing SSH_KNOWN_HOSTS (vars)"
-          [ -n "$SSH_PRIVATE_KEY" ] || missing="$missing SSH_PRIVATE_KEY (secrets)"
+          [ -n "$SITE_URL" ] || missing="$missing SITE_URL (repository Variable)"
+          [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST (repository Variable)"
+          [ -n "$SSH_KNOWN_HOSTS" ] || missing="$missing SSH_KNOWN_HOSTS (repository Variable)"
+          [ -n "$SSH_PRIVATE_KEY" ] || missing="$missing SSH_PRIVATE_KEY (repository Secret)"
           if [ -n "$missing" ]; then
-            echo "::error::Missing required configuration:$missing — see docs/DEPLOYMENT_AND_RELEASE.md"
+            echo "::error::Missing required configuration:$missing. Add Variables in Settings -> Secrets and variables -> Actions -> Variables tab and SSH_PRIVATE_KEY in the Secrets tab; see docs/GITHUB_ACTIONS.md"
             exit 1
           fi
 
