@@ -3,6 +3,8 @@
 ## Status
 The build is `pnpm build`, producing static files in `dist/`, served from the root of a domain. No hosting provider, domain, CI/CD workflow or deployment target has been confirmed.
 
+A `Dockerfile` and `docker-compose.yml` can build and serve the site as a container (nginx serving `dist/`). This is a serving option only; it does not settle the hosting decision below.
+
 ## Requirements to settle
 - Production domain and DNS ownership.
 - Hosting platform.
