@@ -8,8 +8,6 @@ This is the source of truth for unresolved website decisions. Do not silently ch
 | Conversion | What is the main action: download, join a waitlist, request access, contact, or another action? | Open for the main site ("See how it works" meanwhile); campaign pages test three actions |
 | Product status | What is the current public release status and which builds may be linked? | Must verify |
 | Brand | What logo, colors, fonts, and visual references should guide the site? | Open; provisional tokens in use |
-| Domain | What is the official website domain? | Open |
-| Hosting | Which hosting/deployment platform should be used? | Open |
 | Contact | What official support/contact channels should be published? Also needed: waitlist form link and contact email for the campaign pages. | Open |
 | Analytics | Is analytics required? If yes, which provider and privacy policy? | Open |
 | Legal | Who supplies and approves privacy, terms, and other legal content? | Open |
@@ -36,3 +34,8 @@ Confirmed decisions, plus defaults adopted to get version 1 built. The Rationale
 | TypeScript | Strict | 2026-12-27 | Default adopted; owner may change |
 | Styling | Plain CSS with custom properties | 2026-12-27 | Default adopted; no extra dependency |
 | Landing pages | Three campaign pages: waitlist, contact, how it works | 2026-12-27 | Owner request |
+| Domain | Owner has a production domain; its value lives in the `SITE_URL` GitHub Actions variable and is intentionally not recorded in this repository | 2026-12-28 | Owner confirmed |
+| Hosting | Owner's own server (VPS) running Docker | 2026-12-28 | Owner confirmed |
+| Deployment | GitHub Actions (`.github/workflows/deploy.yml`): `pnpm verify` on pull requests, deploy the Docker container over SSH on push to `dev` and manual dispatch | 2026-12-28 | Owner request |
+| Preview deployments | None for now; pull requests run checks only | 2026-12-28 | Owner request; revisit if needed |
+| SITE_URL | Supplied as a GitHub Actions repository variable at build time, not committed | 2026-12-28 | Owner request |
